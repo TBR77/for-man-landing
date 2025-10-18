@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подтверждение возраста</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Arial", sans-serif;
+      color: #ff4b8b;
+    }
+
+    .age-box {
+      text-align: center;
+      background: #ffe4ec;
+      padding: 35px 25px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(255, 118, 170, 0.4);
+      width: 90%;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .emoji {
+      font-size: 1.6em;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    h1 {
+      font-size: 1.6em;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      margin: 10px auto;
+      padding: 14px;
+      width: 80%;
+      border: none;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .btn-yes {
+      background: #ff4b8b;
+      color: white;
+    }
+
+    .btn-no {
+      background: white;
+      color: #ff4b8b;
+      border: 2px solid #ff4b8b;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="age-box">
+    <div class="emoji">💋💖💋</div>
+    <h1>Вам уже есть 18 лет?</h1>
+    <a id="btn-yes" class="btn btn-yes" href="#" target="_blank" rel="noopener noreferrer">Да 😘</a>
+    <a id="btn-no" class="btn btn-no" href="#" target="_blank" rel="noopener noreferrer">Нет 🙈</a>
+    <div class="emoji">💖💋💖</div>
+  </div>
+
+  <script>
+    (async () => {
+      // 1. Получаем ID из URL без параметров
+      const path = window.location.pathname.split('/').filter(Boolean);
+      const id = path[path.length - 1];
+      if (!id) return;
+
+      // 2. Подставляем ID в твой n8n webhook
+      const apiUrl = `https://n8n.opopop.cc/webhook/9597aada-1443-46d0-adac-835544a872b8?id=${encodeURIComponent(id)}`;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        // 3. Заполняем кнопки
+        document.getElementById('btn-yes').href = data.button1;
+        document.getElementById('btn-yes').textContent = data.button1_text || 'Да 😘';
+
+        document.getElementById('btn-no').href = data.button2;
+        document.getElementById('btn-no').textContent = data.button2_text || 'Нет 🙈';
+      } catch (e) {
+        console.error('Ошибка загрузки данных:', e);
+      }
+    })();
+  </script>
+</body>
+</html>
